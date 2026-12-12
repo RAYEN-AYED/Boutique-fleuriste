@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corolle — Maison florale · Atelier bouquet, boutique et gestion</title>
+<meta name="description" content="Corolle, maison florale : composez votre bouquet en glisser-déposer, commandez avec livraison sur créneau et pilotez la boutique (commandes, stock, chiffres).">
+<meta name="theme-color" content="#FBF6F0">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('corolle-theme');
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="#accueil" aria-label="Corolle, retour à l'accueil">
+      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <g transform="translate(20 20)">
+          <ellipse rx="6" ry="12" cy="-8" fill="currentColor" opacity=".95"/>
+          <ellipse rx="6" ry="12" cy="-8" fill="currentColor" opacity=".75" transform="rotate(72)"/>
+          <ellipse rx="6" ry="12" cy="-8" fill="currentColor" opacity=".6" transform="rotate(144)"/>
+          <ellipse rx="6" ry="12" cy="-8" fill="currentColor" opacity=".75" transform="rotate(216)"/>
+          <ellipse rx="6" ry="12" cy="-8" fill="currentColor" opacity=".9" transform="rotate(288)"/>
+          <circle r="4.5" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <span class="logo__txt">Corolle</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#atelier">Atelier</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#saisons">Saisons</a>
+      <a href="#commandes">Commandes</a>
+      <a href="#stock">Stock</a>
+      <a href="#chiffres">Chiffres</a>
+    </nav>
+    <div class="topbar__actions">
+      <button class="icon-btn" id="cartBtn" aria-label="Ouvrir le panier">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Basculer le thème clair / sombre">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ ACCUEIL ============ -->
+<section class="hero" id="accueil">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <div class="hero__txt">
+      <p class="kicker reveal"><span class="dot"></span> Maison florale · La Marsa</p>
+      <h1 class="hero__title reveal">Des fleurs qui <em>parlent</em> pour vous.</h1>
+      <p class="hero__lead reveal">Composez votre bouquet tige par tige, choisissez le papier et le mot doux, puis faites-le livrer sur le créneau de votre choix. Côté boutique : commandes, stock et chiffres en direct.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="#atelier">Composer mon bouquet</a>
+        <a class="btn btn--ghost" href="#boutique">Voir la boutique</a>
+      </div>
+      <dl class="hero__stats reveal">
+        <div><dt>Bouquets livrés</dt><dd><span class="count" data-to="12480">0</span></dd></div>
+        <div><dt>Variétés de saison</dt><dd><span class="count" data-to="48">0</span></dd></div>
+        <div><dt>Livraison</dt><dd><span class="count" data-to="2">0</span>&nbsp;h</dd></div>
+      </dl>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="halo"></div>
+      <svg class="bloom" id="heroBloom" viewBox="-200 -200 400 400"></svg>
+      <div class="hero__chip hero__chip--a"><b>Pivoines</b><span>arrivage du matin</span></div>
+      <div class="hero__chip hero__chip--b"><b>4,9 ★</b><span>2 300 avis clients</span></div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#atelier" aria-label="Descendre vers l'atelier"><span></span></a>
+</section>
+
+<!-- ============ ATELIER ============ -->
+<section class="section" id="atelier">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker"><span class="num">01</span> Atelier bouquet</p>
+      <h2>Composez, <em>tige par tige</em>.</h2>
+      <p>Choisissez la couleur de chaque fleur, glissez-la dans le vase (ou touchez « + ») : le bouquet en 3D grandit à chaque tige. Tournez-le, passez en vue de dessus pour le composer, puis habillez-le.</p>
+    </header>
+
+    <div class="atelier">
+      <div class="palette card" id="palette" aria-label="Fleurs disponibles"></div>
+
+      <div class="stage card" id="stage">
+        <div class="stage__top">
+          <span class="pill" id="stemCount">0 tige</span>
+          <div class="seg" id="viewSeg" role="tablist" aria-label="Vue du bouquet">
+            <button type="button" role="tab" aria-selected="true" data-view="3d">3D</button>
+            <button type="button" role="tab" aria-selected="false" data-view="top">Vue de dessus</button>
+          </div>
+          <div class="stage__tools">
+            <button class="chip-btn" id="shuffleBtn" type="button">Réarranger</button>
+            <button class="chip-btn" id="surpriseBtn" type="button">Surprise</button>
+            <button class="chip-btn" id="clearBtn" type="button">Vider</button>
+          </div>
+        </div>
+        <div class="dropzone" id="dropzone" aria-label="Vase : déposez les fleurs ici">
+          <div class="viewer" id="viewer"></div>
+          <p class="dropzone__empty" id="dropEmpty">Déposez une fleur ici<br><small>ou choisissez « Surprise »</small></p>
+          <div class="tag" id="tagCard" hidden><span id="tagText"></span></div>
+          <p class="view-hint" id="viewHint"></p>
+          <div class="sel card" id="selPanel" hidden>
+            <div class="sel__head"><b id="selName"></b><button type="button" class="sel__x" id="selClose" aria-label="Fermer la sélection">×</button></div>
+            <div class="swatches" id="selColors" role="radiogroup" aria-label="Couleur de la tige sélectionnée"></div>
+            <button type="button" class="btn btn--danger" id="selDelete">Supprimer cette tige</button>
+          </div>
+        </div>
+        <div class="comp-wrap">
+          <h3 class="comp-title">Votre composition</h3>
+          <ul class="comp-list" id="compList"></ul>
+        </div>
+      </div>
+
+      <aside class="panel card" aria-label="Détails du bouquet">
+        <div class="gauge">
+          <svg viewBox="0 0 120 70" aria-hidden="true">
+            <path class="gauge__bg" d="M10 62 A50 50 0 0 1 110 62"/>
+            <path class="gauge__val" id="gaugeArc" d="M10 62 A50 50 0 0 1 110 62"/>
+          </svg>
+          <div class="gauge__txt"><b id="harmony">0</b><span>Harmonie</span></div>
+        </div>
+        <p class="gauge__label" id="harmonyLabel">Ajoutez quelques fleurs</p>
+        <ul class="tips" id="tips"></ul>
+
+        <fieldset class="opt">
+          <legend>Emballage</legend>
+          <div class="styles" id="wrapStyles" role="radiogroup" aria-label="Type d'emballage"></div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Couleur extérieure</legend>
+          <div class="swatches" id="wrapOuter" role="radiogroup" aria-label="Couleur extérieure du papier"></div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Couleur intérieure</legend>
+          <div class="swatches" id="wrapInner" role="radiogroup" aria-label="Couleur intérieure du papier"></div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Ruban</legend>
+          <div class="swatches" id="ribbons" role="radiogroup" aria-label="Couleur du ruban"></div>
+        </fieldset>
+        <label class="field">
+          <span>Mot sur la carte</span>
+          <input id="cardMsg" type="text" maxlength="60" placeholder="Joyeux anniversaire, maman !">
+        </label>
+        <div class="total">
+          <div><span>Total</span><b id="atelierTotal">0 DT</b></div>
+          <small id="atelierDetail">Tiges + emballage</small>
+        </div>
+        <button class="btn btn--primary btn--block" id="addBouquetBtn" type="button" disabled>Ajouter au panier</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOUTIQUE ============ -->
+<section class="section section--alt" id="boutique">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker"><span class="num">02</span> Boutique</p>
+      <h2>Les créations <em>de la maison</em>.</h2>
+      <p>Des bouquets prêts à offrir, à ajouter au panier ou à personnaliser dans l'atelier.</p>
+    </header>
+    <div class="toolbar">
+      <div class="filters" id="occasionFilters" role="tablist" aria-label="Filtrer par occasion"></div>
+      <div class="toolbar__right">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="shopSearch" type="search" placeholder="Rechercher un bouquet" aria-label="Rechercher un bouquet">
+        </label>
+        <select id="shopSort" aria-label="Trier les bouquets">
+          <option value="pop">Populaires</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+        </select>
+      </div>
+    </div>
+    <div class="shop" id="shop"></div>
+    <p class="empty" id="shopEmpty" hidden>Aucun bouquet ne correspond à votre recherche.</p>
+  </div>
+</section>
+
+<!-- ============ SAISONS ============ -->
+<section class="section" id="saisons">
+  <div class="wrap seasons">
+    <div class="seasons__txt">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="num">03</span> Roue des saisons</p>
+        <h2>Ce qui fleurit <em>en <span id="monthName">décembre</span></em>.</h2>
+        <p>Faites tourner la roue : chaque anneau est une fleur, chaque arc sa saison. Les fleurs en pleine saison sont plus fraîches et moins chères.</p>
+      </header>
+      <label class="range">
+        <span>Mois</span>
+        <input type="range" id="monthRange" min="0" max="11" step="1" value="11" aria-label="Choisir le mois">
+      </label>
+      <ul class="season-list" id="seasonList"></ul>
+    </div>
+    <div class="wheel card">
+      <svg id="wheel" viewBox="-210 -210 420 420" role="img" aria-label="Roue des saisons des fleurs"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMANDES ============ -->
+<section class="section section--alt" id="commandes">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker"><span class="num">04</span> Espace boutique · Commandes</p>
+      <h2>De l'atelier <em>à la porte</em>.</h2>
+      <p>Glissez les commandes d'une colonne à l'autre (ou utilisez la flèche) pour suivre leur préparation et leur livraison.</p>
+    </header>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="orderSearch" type="search" placeholder="Client, n° ou bouquet" aria-label="Rechercher une commande">
+      </label>
+      <p class="muted" id="orderSummary"></p>
+    </div>
+    <div class="kanban" id="kanban"></div>
+  </div>
+</section>
+
+<!-- ============ STOCK ============ -->
+<section class="section" id="stock">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker"><span class="num">05</span> Stock &amp; fraîcheur</p>
+      <h2>Chaque tige, <em>suivie</em>.</h2>
+      <p>Quantités en chambre froide et fraîcheur estimée selon la tenue en vase. Les alertes vous disent quoi écouler et quoi commander.</p>
+    </header>
+    <div class="stock-head">
+      <div class="alerts" id="stockAlerts"></div>
+      <div class="filters" id="stockFilters" role="tablist" aria-label="Filtrer le stock"></div>
+    </div>
+    <div class="stock" id="stockGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CHIFFRES ============ -->
+<section class="section section--alt" id="chiffres">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker"><span class="num">06</span> Chiffres</p>
+      <h2>La boutique <em>en un coup d'œil</em>.</h2>
+      <p>Les graphiques se mettent à jour à chaque nouvelle commande.</p>
+    </header>
+    <div class="kpis" id="kpis"></div>
+    <div class="charts">
+      <div class="card chart">
+        <div class="chart__head">
+          <h3>Chiffre d'affaires</h3>
+          <div class="seg" role="tablist" aria-label="Période du graphique">
+            <button role="tab" aria-selected="true" data-range="12">12 semaines</button>
+            <button role="tab" aria-selected="false" data-range="6">6 semaines</button>
+          </div>
+        </div>
+        <div class="chart__box" id="revBox">
+          <svg id="revChart" viewBox="0 0 640 260" preserveAspectRatio="none" role="img" aria-label="Courbe du chiffre d'affaires"></svg>
+          <div class="tooltip" id="revTip" hidden></div>
+        </div>
+      </div>
+      <div class="card chart">
+        <div class="chart__head"><h3>Fleurs les plus vendues</h3></div>
+        <div class="donut">
+          <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Répartition des ventes par fleur"></svg>
+          <div class="donut__center"><b id="donutVal">—</b><span id="donutLbl">tiges vendues</span></div>
+        </div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <a class="logo" href="#accueil"><span class="logo__txt">Corolle</span></a>
+      <p class="muted">12 rue des Jasmins, La Marsa · Ouvert tous les jours, 8 h – 20 h</p>
+    </div>
+    <p class="muted small">Projet vitrine — marque, clients et données fictifs. Conception et développement : Rayen Ayed (Ranos).</p>
+  </div>
+</footer>
+
+<!-- ============ PANIER ============ -->
+<div class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer__veil" data-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <h2 id="cartTitle">Votre panier</h2>
+      <button class="icon-btn" data-close aria-label="Fermer le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer__body">
+      <ul class="cart-list" id="cartList"></ul>
+      <p class="empty" id="cartEmpty">Votre panier est vide. Composez un bouquet dans l'atelier !</p>
+      <form class="checkout" id="checkout" novalidate>
+        <h3>Livraison</h3>
+        <div class="days" id="days" role="radiogroup" aria-label="Jour de livraison"></div>
+        <div class="slots" id="slots" role="radiogroup" aria-label="Créneau de livraison"></div>
+        <p class="err" id="slotErr"></p>
+        <label class="field"><span>Nom complet</span><input name="name" autocomplete="name" placeholder="Leïla Mansour"><small class="err"></small></label>
+        <label class="field"><span>Téléphone</span><input name="phone" inputmode="tel" placeholder="22 345 678"><small class="err"></small></label>
+        <label class="field"><span>Adresse de livraison</span><input name="address" autocomplete="street-address" placeholder="8 avenue Habib Bourguiba, Carthage"><small class="err"></small></label>
+        <div class="sum">
+          <div><span>Sous-total</span><b id="subTotal">0 DT</b></div>
+          <div><span>Livraison</span><b id="shipFee">7 DT</b></div>
+          <div class="sum__total"><span>Total</span><b id="grandTotal">0 DT</b></div>
+          <small class="muted" id="shipHint">Livraison offerte dès 80 DT</small>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Confirmer la commande</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONFIRMATION ============ -->
+<div class="modal" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+  <div class="modal__veil" data-close></div>
+  <div class="modal__box">
+    <svg class="check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><path d="M25 41l10 10 20-22"/></svg>
+    <h2 id="confirmTitle">Commande confirmée</h2>
+    <p id="confirmText"></p>
+    <button class="btn btn--primary" data-close>Parfait</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="ghost" id="ghost" aria-hidden="true"></div>
+
+<script src="atelier3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

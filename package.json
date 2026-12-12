@@ -1,0 +1,13 @@
+{
+  "name": "corolle",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Corolle — maison florale : atelier bouquet 3D, boutique, commandes, stock",
+  "scripts": {
+    "build": "esbuild src/atelier3d.js --bundle --minify --format=iife --target=es2019 --outfile=atelier3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}
